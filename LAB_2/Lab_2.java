@@ -13,7 +13,7 @@ public class Lab_2 {
     }
 
     Lab_2(int id,float cgpa,String name) {  // parameter constructor
-        this.name = "KOUSHIK";
+        this.name = name;
         this.cgpa = cgpa;
         this.id = id;
 
@@ -21,7 +21,7 @@ public class Lab_2 {
     Lab_2(Lab_2 obj) {  // Copy constructor
         this.name = obj.name;
         this.cgpa = obj.cgpa;
-        this.id = obj.id;
+        this.id = 2000;
 
     }
 
@@ -33,6 +33,9 @@ public class Lab_2 {
         System.out.println("ID: " + id);
     }
 
+    protected void finalize()  {
+        System.out.println("Object is destroyed");
+    }
     // public Lab_2(String name, float cgpa, int id) {
     //     this.name = name;
     //     this.cgpa = cgpa;
@@ -48,6 +51,11 @@ public class Lab_2 {
 
         Lab_2 obj3 = new Lab_2(obj2);
         obj3.display();
+
+        //obj1=null;
+        //obj2=null;
+        //obj1.display();  
+        System.gc();
     }
 
 
